@@ -1,0 +1,42 @@
+name: WatchAIChat
+options:
+  bundleIdPrefix: com.watchaichat
+  deploymentTarget:
+    iOS: "17.0"
+    watchOS: "10.0"
+  xcodeVersion: "15.0"
+  minimumXcodeGenVersion: "2.38.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+
+targets:
+  WatchAIChat:
+    type: application
+    platform: iOS
+    sources:
+      - path: iOS
+      - path: Shared
+    settings:
+      base:
+        INFOPLIST_FILE: iOS/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.watchaichat.ios
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: 1
+
+  WatchAIChatWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: watchOS
+      - path: Shared
+    settings:
+      base:
+        INFOPLIST_FILE: watchOS/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.watchaichat.ios.watchkitapp
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: 1
+    dependencies:
+      - target: WatchAIChat
+        embed: false
